@@ -1,20 +1,35 @@
-# Personal Portfolio Website
+# Jayanth Raveendra — Portfolio
 
-A responsive and accessible personal portfolio website built without frontend frameworks.
+My personal portfolio site built with Next.js, TypeScript, and Tailwind CSS, and deployed on Vercel.
 
-**<a href="https://jayanth0725-personal-portfolio.vercel.app" target="_blank" rel="noopener noreferrer">View Live Site</a>**
+**[Live Site](https://jayanth0725-personal-portfolio.vercel.app)**
 
-## Technical Features
+## What's Inside
 
-* **Zero-Dependency Architecture:** Built entirely with vanilla HTML, CSS, and JavaScript.
-* **Theme Controller:** Fully custom light/dark mode implementation using CSS variables and `localStorage` for session persistence.
-* **Performance Optimised:** Utilises the `IntersectionObserver` API to lazy-load animations only when elements enter the viewport, reducing initial rendering block. The elements gracefully fade/slide into view when they first enter the viewport and the user sees them.
-* **Accessibility (a11y) First:** *Implements `prefers-reduced-motion` media queries to gracefully degrade animations for accessibility.* Semantic HTML with ARIA attributes and a functional `skip-link` for keyboard navigation.
-* **Serverless Form Handling:** Contact form is integrated with Web3Forms via an async/await Fetch API implementation, complete with custom client-side validations.
-* **State Management:** Uses `sessionStorage` to track and restore reading progress and accordion states of the timeline across page reloads.
+- **Projects:** Pulls repositories tagged with `portfolio` from my GitHub account (`jayanth0725`) and team organization (`team-zero-latency`) during the build.
+- **Scheduled Updates:** A GitHub Actions workflow (`23 1 1,15 * *`) triggers a Vercel deploy hook twice a month so project data stays fresh without committing generated files back into the repo.
+- **Contact Form:** Uses Web3Forms with basic validation and local draft saving in the browser.
 
-## Tech Stack
+## Running Locally
 
-* **Structure:** HTML5
-* **Styling:** CSS3 (Custom Properties, Grid, Flexbox, Animations)
-* **Logic:** ES6 JavaScript (Promises, DOM Manipulation, Web Storage API)
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+To check types, lint, and production build locally:
+
+```bash
+npx tsc --noEmit
+npm run lint
+npm run build
+```
+
+## Environment Variables
+
+| Variable | Where It's Used | Notes |
+| --- | --- | --- |
+| `GITHUB_TOKEN` | Build time | Optional; raises GitHub API rate limits during builds |
+| `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` | Contact form | Optional; Web3Forms access key for form submissions |
+| `VERCEL_DEPLOY_HOOK_URL` | GitHub Actions secret | Triggers a Vercel rebuild on schedule or manual run |
