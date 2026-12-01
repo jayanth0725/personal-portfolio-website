@@ -1,32 +1,25 @@
-name: Update Projects HTML
+name: Trigger Vercel Rebuild
 
 on:
-    schedule:
-        - cron: '23 1 1,15 * *'
-    workflow_dispatch:
-
-permissions:
-    contents: write
+  schedule:
+    - cron: '23 1 1,15 * *'
+  workflow_dispatch:
 
 jobs:
-    build:
-        runs-on: ubuntu-latest
-        steps:
-            - name: Checkout Repository
-              uses: actions/checkout@v4
+  trigger-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify Vercel Deploy Hook secret
+        env:
+          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$VERCEL_DEPLOY_HOOK_URL" ]; then
+            echo "Error: VERCEL_DEPLOY_HOOK_URL secret is not configured." >&2
+            exit 1
+          fi
 
-            - name: Set up Python
-              uses: actions/setup-python@v5
-              with:
-                python-version: '3.x'
-
-            - name: Run Builder Script
-              run: python build_projects.py
-
-            - name: Commit and Push Changes
-              run: |
-                git config --local user.email "action@github.com"
-                git config --local user.name "Github Action"
-                git add *.html
-                git commit -m "chore: auto-rebuild projects.html and update timestamps" || exit 0
-                git push
+      - name: Trigger Vercel Deploy Hook
+        env:
+          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          curl --fail --silent --show-error -X POST "$VERCEL_DEPLOY_HOOK_URL"
