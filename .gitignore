@@ -40,3 +40,4 @@ next-env.d.ts
 
 # Local reference documents
 /*.pdf
+/*.zip
