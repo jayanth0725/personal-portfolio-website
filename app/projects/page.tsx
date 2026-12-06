@@ -41,19 +41,19 @@ export default async function ProjectsPage() {
       >
         <div className="max-w-2xl space-y-2.5">
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--colour-text-subtle)]">
-            Sync &amp; Collaboration
+            GitHub Sync &amp; Contact
           </p>
           <h2 className="font-display text-2xl font-medium tracking-tight text-[var(--colour-heading)] sm:text-3xl">
-            Automated GitHub sync, curated locally.
+            How this list stays up to date.
           </h2>
           <p className="text-sm leading-relaxed text-[var(--colour-text-muted)]">
             Repositories tagged{" "}
             <code className="rounded border border-[var(--colour-border)] bg-[var(--colour-surface-muted)] px-1.5 py-0.5 font-mono text-xs text-[var(--colour-heading)]">
               portfolio
             </code>{" "}
-            sync automatically on builds, while display titles and categories
-            use manual overrides. Open to software engineering internships and
-            systems collaborations.
+            sync from GitHub on builds, while custom titles, descriptions, and
+            categories are maintained in code. Always happy to chat about
+            software engineering internships or systems work.
           </p>
         </div>
 

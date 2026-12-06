@@ -13,9 +13,9 @@ export default async function HomePage() {
     featuredProjects.length > 0 ? featuredProjects : projects.slice(0, 3);
 
   const profileSpecs = [
-    { label: "Institution", value: "IIIT Hyderabad (B.Tech CSE)" },
-    { label: "Focus", value: "Systems & Software Architecture" },
-    { label: "Core Stack", value: "C/C++, Web Dev, Python" },
+    { label: "Institution", value: SITE_PROFILE.institution },
+    { label: "Focus", value: SITE_PROFILE.focus },
+    { label: "Core Stack", value: SITE_PROFILE.coreStack },
     { label: "Portfolio Repos", value: `${projects.length} synced from GitHub` },
     { label: "Location", value: SITE_PROFILE.location },
   ] as const;
@@ -45,10 +45,7 @@ export default async function HomePage() {
             </div>
 
             <p className="max-w-2xl text-base leading-relaxed text-[var(--colour-text-muted)]">
-              Computer Science undergraduate at IIIT Hyderabad focused on
-              building reliable systems from the ground up, ranging from POSIX
-              shells, xv6 kernel scheduling, and RISC-V CPU emulation in C and
-              Rust to typed full-stack web applications.
+              {SITE_PROFILE.heroSummary}
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
+import { GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
 import { ContactForm } from "@/components/ContactForm";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
 import {
@@ -207,9 +208,7 @@ export default function AboutPage() {
             Beyond Code
           </p>
           <p className="text-sm leading-relaxed text-[var(--colour-heading)] sm:text-base">
-            Outside academics, I stay active with timed 5K runs (30-minute
-            personal best), badminton, and table tennis, and I enjoy reading
-            fiction.
+            {SITE_PROFILE.beyondCode}
           </p>
         </div>
       </section>
@@ -241,19 +240,19 @@ export default function AboutPage() {
 
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="space-y-6 lg:col-span-5">
-            <div className="surface-card space-y-2 p-6">
-              <span className="block font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--colour-text-subtle)]">
-                Direct Email
-              </span>
-              <div className="flex flex-col justify-between gap-3 pt-1 sm:flex-row sm:items-center">
-                <a
-                  href={`mailto:${SITE_PROFILE.email}`}
-                  className="break-all font-mono text-xs text-[var(--colour-heading)] hover:underline sm:text-sm"
-                >
-                  {SITE_PROFILE.email}
-                </a>
+            <div className="surface-card space-y-3 p-5 sm:p-6">
+              <div className="flex items-center justify-between gap-3">
+                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--colour-text-subtle)]">
+                  Direct Email
+                </span>
                 <CopyEmailButton email={SITE_PROFILE.email} />
               </div>
+              <a
+                href={`mailto:${SITE_PROFILE.email}`}
+                className="block overflow-x-auto whitespace-nowrap font-mono text-[11px] text-[var(--colour-heading)] hover:underline min-[390px]:text-xs sm:text-[13px]"
+              >
+                {SITE_PROFILE.email}
+              </a>
             </div>
 
             <div className="divide-y divide-[var(--colour-border)] border-y border-[var(--colour-border)] font-mono text-xs">
@@ -263,7 +262,10 @@ export default function AboutPage() {
                 rel="noopener noreferrer"
                 className="flex items-center justify-between py-4 text-[var(--colour-text-muted)] transition-colors hover:text-[var(--colour-heading)]"
               >
-                <span className="uppercase tracking-wider">GitHub</span>
+                <span className="inline-flex items-center gap-2.5 uppercase tracking-wider">
+                  <GitHubIcon className="h-4 w-4" />
+                  <span>GitHub</span>
+                </span>
                 <span className="inline-flex items-center gap-1.5 font-sans text-sm text-[var(--colour-heading)]">
                   @jayanth0725
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -276,7 +278,10 @@ export default function AboutPage() {
                 rel="noopener noreferrer"
                 className="flex items-center justify-between py-4 text-[var(--colour-text-muted)] transition-colors hover:text-[var(--colour-heading)]"
               >
-                <span className="uppercase tracking-wider">LinkedIn</span>
+                <span className="inline-flex items-center gap-2.5 uppercase tracking-wider">
+                  <LinkedInIcon className="h-4 w-4" />
+                  <span>LinkedIn</span>
+                </span>
                 <span className="inline-flex items-center gap-1.5 font-sans text-sm text-[var(--colour-heading)]">
                   Jayanth Raveendra
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
