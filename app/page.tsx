@@ -23,13 +23,17 @@ export default async function HomePage() {
   return (
     <div>
       <section className="border-b border-[var(--colour-border)] pb-20 pt-6 sm:pt-12">
-        <div className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-[var(--colour-border)] bg-[var(--colour-surface)] px-3.5 py-1.5 font-mono text-xs text-[var(--colour-text-muted)]">
+        <div className="mb-8 inline-flex max-w-full items-start gap-2.5 rounded-md border border-[var(--colour-border)] bg-[var(--colour-surface)] px-3 py-1.5 font-mono text-[11px] leading-snug text-[var(--colour-text-muted)] sm:items-center sm:rounded-full sm:px-3.5 sm:text-xs">
           <span
             aria-hidden="true"
-            className="h-2 w-2 rounded-full bg-[var(--colour-status)]"
+            className="mt-1 h-2 w-2 shrink-0 rounded-full bg-[var(--colour-status)] sm:mt-0"
           />
-          <span>
-            {SITE_PROFILE.shortRole} &middot; {SITE_PROFILE.availability}
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+            <span>{SITE_PROFILE.shortRole}</span>
+            <span aria-hidden="true" className="hidden sm:inline">
+              &middot;
+            </span>
+            <span>{SITE_PROFILE.availability}</span>
           </span>
         </div>
 
